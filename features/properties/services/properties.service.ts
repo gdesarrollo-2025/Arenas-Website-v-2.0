@@ -33,7 +33,7 @@ export async function getPropertiesAll(query: SearchPropertyQuery, perPage: numb
     const url = base + "/properties?" + params.toString();
     const res = await fetch(url, options);
     const data: domusPropertySearchResponse = await res.json();
-
+    
     return toPropertySearch(data);
 }
 
@@ -51,7 +51,6 @@ export async function getPropertyByID(code: string) {
     const url = base + `/properties/${code}`;
     const res = await fetch(url, options);
     const data = await res.json();
-    console.log(data)
     return toPropertyDetail(data.data);
 }
 /* 93613 */

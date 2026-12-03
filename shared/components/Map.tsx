@@ -4,7 +4,6 @@ import "leaflet/dist/leaflet.css";
 
 export default function Map({ position }: { position: number[] }) {
     const [lat, lon] = position;
-    console.log(lat, lon)
     return (<div className="w-full h-120 rounded-[20px] overflow-hidden border-2">
         <MapContainer center={[lat, lon]}
         zoom={20}

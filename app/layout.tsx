@@ -32,7 +32,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col justify-between">
         <LayoutHeader self-start />
         {children}
-        <Script id="hs-script-loader" strategy="lazyOnload" src="//js-na1.hs-scripts.com/8765689.js" />
+        <Script  className="left-5 bottom-5" id="hs-script-loader" strategy="lazyOnload" src="//js-na1.hs-scripts.com/8765689.js" />
         <LayoutFooter />
       </body>
     </html>

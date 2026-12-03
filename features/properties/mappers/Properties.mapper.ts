@@ -49,7 +49,7 @@ export function toProperty(p: domusProperty): Property {
         bedrooms: p.bedrooms,
         bathrooms: p.bathrooms,
         parking: p.parking,
-        price_format: p.price_format,
+        price_format: p.price.replace("$","").split("/"),
         administration: p.administration,
         latitude: p.latitude,
         longitude: p.longitude,

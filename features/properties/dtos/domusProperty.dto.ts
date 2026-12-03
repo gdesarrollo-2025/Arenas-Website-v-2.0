@@ -12,6 +12,7 @@ export type domusProperty = {
     area_lot: number,
     bedrooms: number,
     bathrooms: number,
+    price: string,
     price_format: string,
     administration: number,
     latitude: string,

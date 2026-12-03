@@ -6,8 +6,7 @@ export default function useSearch(){
     const router = useRouter();
 
     const search = async ( query: SearchPropertyQuery, section:string ) => {
-        
-        console.log("search",queryToUrl(query))
+
         return router.push(`/${section}/${queryToUrl(query)}`)
     } 
 

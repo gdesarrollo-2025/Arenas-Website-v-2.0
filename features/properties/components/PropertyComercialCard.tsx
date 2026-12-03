@@ -17,9 +17,9 @@ export default function PropertyComercialCard({ property, location, title, hasAd
         priceTitle = "Precio venta"
     }
 
-    return <article className="relative flex justify-center items-end w-full aspect-video overflow-hidden rounded-xl shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2 p-2">
+    return <article className="relative flex justify-center items-end w-full h-60 md:h-auto aspect-video overflow-hidden rounded-xl shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2 p-2">
         <Image src={property.image} alt={title} fill className=" object-cover" />
-        <div className="z-10  flex flex-col gap-2 w-4/5 h-auto bg-background rounded-[14px] p-2">
+        <div className="z-10  flex flex-col  gap md:gap-2 w-full md:w-4/5 h-auto bg-background rounded-[14px] p-2">
             <div className="absolute w-auto h-auto left-3 top-3 z-10 ">
                 <FavoriteButton p={property} />
             </div>

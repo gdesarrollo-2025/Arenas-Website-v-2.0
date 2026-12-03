@@ -57,10 +57,8 @@ export default function Carrousel({ children, modules, speed, spaceBetween, slid
             className={className}
         >
             {Children.map(children, (child, idx) => (
-                <SwiperSlide key={idx} >
-                    <div className={slideClassName}>
-                        {child}
-                    </div>
+                <SwiperSlide key={idx} className={slideClassName}>
+                    {child}
                 </SwiperSlide>
             ))}
         </Swiper>

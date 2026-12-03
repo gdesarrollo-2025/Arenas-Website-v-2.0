@@ -12,7 +12,7 @@ export type Property= {
     bedrooms:number,
     bathrooms:number,
     parking: number,
-    price_format:string,
+    price_format:string[],
     administration: number,
     latitude:string,
     longitude:string,

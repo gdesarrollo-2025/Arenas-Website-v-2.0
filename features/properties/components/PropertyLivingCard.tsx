@@ -10,8 +10,9 @@ import { Feature } from "./PropertyCardResolver";
 type Props = { property: Property; location: string; title: string, hasAdmin: boolean, features: Feature[]  };
 
 export default function PropertyLivingCard({ property, location, title, hasAdmin, features }: Props) {
+    
     return (
-        <article className="relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-background shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2">
+        <article className="border-2 border-green-500 relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-background shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2">
             <div className="relative aspect-4/3 w-full bg-neutral-100 ">
                 <Image
                     src={property.image}
@@ -39,7 +40,10 @@ export default function PropertyLivingCard({ property, location, title, hasAdmin
                 </h3>
 
                 {/* Único elemento en negrita fuerte. Usa el campo numérico del precio (price_format no trae "$") */}
-                <p className="mt-2 text-heading-sm font-bold tabular-nums">$ {property.price_format}</p>
+                <div>
+                    <p className=" text-heading-sm font-bold tabular-nums">{formatPrice(Number(property.price_format[0]))} </p>
+                    <p className={property.price_format.length > 1 ? " text-heading-sm font-bold tabular-nums": " text-heading-sm font-bold tabular-nums invisible" } aria-hidden={property.price_format.length < 1}>{formatPrice(Number(property.price_format[1]))}</p>
+                </div>
 
                 {/* Siempre se renderiza: si no hay administración queda invisible pero conserva su alto */}
                 <div className={hasAdmin ? "" : "invisible"} aria-hidden={!hasAdmin}>

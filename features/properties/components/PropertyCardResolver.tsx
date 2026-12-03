@@ -30,7 +30,6 @@ export default function PropertyCardResolver({ property, view = "vivienda" }: pr
 
     const location = `${property.neighborhood ? Capitalize(property.neighborhood) : Capitalize(property.city_zone) ? Capitalize(property.city_zone) : Capitalize(property.zone)}, ${Capitalize(property.city)}`;
     const title = `${property.type} en ${property.biz}`;
-
     if (view == "comercio") {
         return <PropertyComercialCard property={property} location={location} title={title} hasAdmin={hasAdmin} features={features}/>
     } else if (view == "vivienda") {

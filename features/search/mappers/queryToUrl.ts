@@ -95,6 +95,5 @@ export default function queryToUrl(query: SearchPropertyQuery): string {
     if (query.maxArea) params.append('maxArea', String(query.maxArea))
     if (query.stratum) params.append('stratum', query.stratum)
 
-    console.log(" toString:", params.toString())
     return pathSegments.join('/') + `?${params.toString()}`;
 }
