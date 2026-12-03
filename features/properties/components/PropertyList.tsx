@@ -34,11 +34,11 @@ async function Properties({ query }: { query: SearchPropertyQuery }) {
 
 function PropertiesSkeleton({ destination }: { destination?: number }) {
   return (
-    <div className="flex flex-col gap-5 w-full">
+    <div className="flex flex-col gap-5 w-full border-2 ">
       <div className="h-7 w-2/3 mx-auto rounded bg-gray-100 animate-pulse" />
       <div className={gridClass(destination)}>
         {Array.from({ length: PAGE_SIZE }).map((_, i) => (
-          <SkeletonCard key={i} />
+          <SkeletonCard key={i} className="border-2"/>
         ))}
       </div>
       <div className="h-10 w-80 mx-auto rounded bg-gray-100 animate-pulse" />
@@ -48,8 +48,6 @@ function PropertiesSkeleton({ destination }: { destination?: number }) {
 
 export default function PropertyList({ query }: { query: SearchPropertyQuery }) {
   return (
-    <Suspense fallback={<PropertiesSkeleton destination={query.destination} />}>
-      <Properties query={query} />
-    </Suspense>
+    <PropertiesSkeleton/>
   );
 }
