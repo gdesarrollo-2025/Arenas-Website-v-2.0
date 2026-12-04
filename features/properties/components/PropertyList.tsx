@@ -49,10 +49,10 @@ function PropertiesSkeleton({ destination }: { destination?: number }) {
 export default function PropertyList({ query }: { query: SearchPropertyQuery }) {
   console.log(query.destination)
   return (
-    <PropertiesSkeleton destination={query.destination} />
+    <Suspense fallback={<PropertiesSkeleton destination={query.destination} />}>
+      <Properties query={query} />
+    </Suspense>
   );
 }
 
-/* <Suspense fallback={<PropertiesSkeleton destination={query.destination} />}>
-      <Properties query={query} />
-    </Suspense> */
+/*  */
