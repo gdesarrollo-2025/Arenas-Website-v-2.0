@@ -31,8 +31,8 @@ async function CarrouselProperties({ biz }: { biz: "1" | "2" }) {
     })
     const properties = shuffle(data.properties).slice(0, SHOWN)
 
-    return <div className="w-full h-full relative">
-        <Carrousel className="w-full border-2" slideClassName="border-2 border-red-500 flex items-center justify-center py-5 px-2" modules={["navigation"]} speed={300} spaceBetween={20} slidesPerView={1} loop={true} navigation={true} autoplay={{ delay: 10000 }} breakpoints={{ 426: { slidesPerView: 2 }, 769: { slidesPerView: 3 }, 1025: { slidesPerView: 4 } }}>
+    return <div className="w-full h-full flex items-center relative">
+        <Carrousel className="w-full " slideClassName="flex items-center justify-center py-5 px-2" modules={["navigation"]} speed={300} spaceBetween={20} slidesPerView={1} loop={true} navigation={true} autoplay={{ delay: 10000 }} breakpoints={{ 426: { slidesPerView: 2 }, 769: { slidesPerView: 3 }, 1025: { slidesPerView: 4 } }}>
             {properties.map((p) => (
                 <PropertyCardResolver key={p.id} property={p} view="vivienda" />
             ))}

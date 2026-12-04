@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import SkeletonCard from "@/shared/components/SkeletonCard";
 
 const gridClass = (destination?: number) => `grid w-full gap-y-5 gap-x-10 justify-items-center ${destination == 2 ? "lg:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-4"
-    }`;
+  }`;
 
 const PAGE_SIZE = 12;
 
@@ -34,11 +34,11 @@ async function Properties({ query }: { query: SearchPropertyQuery }) {
 
 function PropertiesSkeleton({ destination }: { destination?: number }) {
   return (
-    <div className="flex flex-col gap-5 w-full border-2 ">
-      <div className="h-7 w-2/3 mx-auto rounded bg-gray-100 animate-pulse" />
+    <div className="flex flex-col gap-5 w-full">
+      <div className="h-7 w-2/3 mx-auto rounded bg-gray-200 animate-pulse" />
       <div className={gridClass(destination)}>
         {Array.from({ length: PAGE_SIZE }).map((_, i) => (
-          <SkeletonCard key={i} className="border-2"/>
+          <SkeletonCard key={i} destination={destination} className="border-2" />
         ))}
       </div>
       <div className="h-10 w-80 mx-auto rounded bg-gray-100 animate-pulse" />
@@ -47,7 +47,12 @@ function PropertiesSkeleton({ destination }: { destination?: number }) {
 }
 
 export default function PropertyList({ query }: { query: SearchPropertyQuery }) {
+  console.log(query.destination)
   return (
-    <PropertiesSkeleton/>
+    <PropertiesSkeleton destination={query.destination} />
   );
 }
+
+/* <Suspense fallback={<PropertiesSkeleton destination={query.destination} />}>
+      <Properties query={query} />
+    </Suspense> */

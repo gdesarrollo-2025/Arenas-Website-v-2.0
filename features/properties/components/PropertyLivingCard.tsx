@@ -12,7 +12,7 @@ type Props = { property: Property; location: string; title: string, hasAdmin: bo
 export default function PropertyLivingCard({ property, location, title, hasAdmin, features }: Props) {
     
     return (
-        <article className="border-2 border-green-500 relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-background shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2">
+        <article className=" relative flex h-full w-full flex-col overflow-hidden rounded-xl bg-background shadow-lg/40 transition-shadow hover:shadow-xl/40 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-offset-2">
             <div className="relative aspect-4/3 w-full bg-neutral-100 ">
                 <Image
                     src={property.image}

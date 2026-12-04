@@ -35,9 +35,8 @@ export default function DisplayImages({ image360 = false, images, children, clas
                     </div>
                 )}
             </div>
-            <div className="relative w-full  h-1/10">
-                <p className="absolute top-10 left-10 text-black text-2xl z-10">Nro de fotos:{images.length}</p>
-                <Carrousel className="w-full h-full" slideClassName="w-full h-full" slidesPerView={10} modules={["navigation"]} spaceBetween={0} speed={300} loop navigation >
+            <div className="relative flex items-center w-full  h-1/10">
+                <Carrousel className="w-full h-full items-center" slideClassName="w-full h-full" slidesPerView={10} modules={["navigation"]} spaceBetween={0} speed={300} loop navigation >
                     {images.map((i, idx) => (
                         <button key={idx} className={`relative flex items-center w-full h-full ${id == idx ? "border-2 border-primary " : ""} transition-colors duration-150`} onClick={() => setId(idx)}>
                             <Image src={i} alt="titulo estandar" fill className="object-cover" />

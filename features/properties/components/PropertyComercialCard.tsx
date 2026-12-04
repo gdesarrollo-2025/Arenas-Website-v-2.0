@@ -30,7 +30,7 @@ export default function PropertyComercialCard({ property, location, title, hasAd
                 </div>
                 <div className="flex flex-col items-end text-right">
                     <p className="text-body">{priceTitle}</p>
-                    <p className="font-bold text-heading-sm tabular-nums">{property.price_format}</p>
+                    <p className="font-bold text-heading-sm tabular-nums">{formatPrice(Number(property.price_format[0]))} {property.price_format.length > 1 ? `/ ${formatPrice(Number(property.price_format[1]))}`: ""}</p>
                     {hasAdmin && (
                         <p className="text-body tabular-nums"> + {formatPrice(property.administration)} admón.</p>
                     )}
@@ -54,35 +54,3 @@ export default function PropertyComercialCard({ property, location, title, hasAd
     </article>
 }
 
-/* 
-<Link href={`/propiedad/${property.code}`}className="relative flex flex-col justify-end h-72.5 w-full sm:w-92.5  shadow-lg/40  rounded-xl overflow-hidden ">
-        <Image src={property.image} alt="propiedad" fill className="object-cover" sizes="370px" />
-        <FavoriteButton p={property} />
-        <div className="absolute flex items-center justify-between bottom-0  left-2 right-2 mb-2  bg-background/60 backdrop-blur-xs p-2 rounded-lg ">
-            <div>
-                <p className="font-bold">Cod. {property.code}</p>
-                <div className="flex flex-col gap-0.5">
-                    <small>{location}</small>
-                    <p className="font-semibold">{title}</p>
-                </div>
-                <div className="flex gap-2 justify-between">
-                    <span className="flex items-center gap-2 "><FaRulerCombined /> {property.area_cons ? property.area_cons : property.area_lot}</span>
-                    <span className="flex items-center gap-2 "><FaBed />{property.bedrooms}</span>
-                    <span className="flex items-center gap-2 "><FaBath />{property.bathrooms}</span>
-                    <span className="flex items-center gap-2 "><FaSquareParking />{property.parking}</span>
-                </div>
-            </div>
-            <div>
-                <div className="flex flex-col items-center">
-                    <small></small>
-                    <p className="font-bold">{property.price_format}</p>
-                </div>
-                {(property.administration !== 0) && (
-                    <div className="flex flex-col">
-                        <small>Admnistración</small>
-                        <p className="font-bold">{formatPrice(property.administration)}</p>
-                    </div>
-                )}
-            </div>
-        </div>
-    </Link> */

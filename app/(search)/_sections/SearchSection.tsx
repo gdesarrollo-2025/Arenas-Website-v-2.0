@@ -6,7 +6,7 @@ type props ={
     children: React.ReactNode;
 }
 export default function SearchSection ({filtersPanel, children}: props){
-    return <section className="relative flex container-large gap-2">
+    return <section className="relative flex container-large gap-6">
         <aside className="w-fit lg:w-1/3 xl:w-1/4  ">
             <div className="hidden lg:block w-full px-4 py-6  h-fit shadow-md/70 rounded-[20px]">
                 {filtersPanel}

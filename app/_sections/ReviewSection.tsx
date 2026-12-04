@@ -24,7 +24,9 @@ const getCachedReviews = unstable_cache(
 async function ReviewFetch() {
     const reviews = await getCachedReviews();
     if (reviews.length === 0) return null;
-    return <ReviewCarousel reviews={reviews} />;
+    return <div className="flex items-center">
+        <ReviewCarousel reviews={reviews} />
+    </div>;
 }
 
 function ReviewSkeleton() {
