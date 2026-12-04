@@ -1,6 +1,6 @@
 type props = {
     destination?: number
-    className: string;
+    className?: string;
 }
 export default function SkeletonCard({ destination = 1, className = "" }: props) {
     if (destination == 1) {
